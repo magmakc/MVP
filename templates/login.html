@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StoryForge — Вход / Регистрация</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <span class="logo">📖 StoryForge</span>
+      </div>
+      <div class="header-right">
+        <button type="button" id="gameBtn" class="btn btn-icon" title="Мини-игры" onclick="var m=document.getElementById('gameModal');m.style.display='flex';if(window.startTetris){window.startTetris()}">🎮</button>
+        <button type="button" id="themeBtn" class="btn btn-icon" title="Переключить тему">🌙</button>
+      </div>
+    </header>
+
+    <section class="auth-container" aria-label="Аутентификация">
+      <h2 class="title-large">Вход / Регистрация</h2>
+      <p class="tagline">Войдите или создайте аккаунт для сохранения прогресса</p>
+
+      <!-- Форма входа -->
+      <form id="loginForm" class="auth-form" autocomplete="off">
+        <h3 class="auth-section-title">Вход</h3>
+        <div class="setup-row">
+          <label class="label" for="loginUsername">Имя пользователя</label>
+          <input type="text" id="loginUsername" class="input" maxlength="100" placeholder="Ваше имя" required />
+        </div>
+        <div class="setup-row">
+          <label class="label" for="loginPassword">Пароль</label>
+          <input type="password" id="loginPassword" class="input" maxlength="200" placeholder="Пароль" required />
+        </div>
+        <div id="loginError" class="auth-error hidden"></div>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-large">Войти</button>
+      </form>
+
+      <div class="auth-divider"><span>или</span></div>
+
+      <!-- Форма регистрации -->
+      <form id="registerForm" class="auth-form" autocomplete="off">
+        <h3 class="auth-section-title">Регистрация</h3>
+        <div class="setup-row">
+          <label class="label" for="regUsername">Имя пользователя</label>
+          <input type="text" id="regUsername" class="input" minlength="3" maxlength="100" placeholder="Придумайте имя" required />
+        </div>
+        <div class="setup-row">
+          <label class="label" for="regPassword">Пароль</label>
+          <input type="password" id="regPassword" class="input" minlength="4" maxlength="200" placeholder="Минимум 4 символа" required />
+        </div>
+        <div class="setup-row">
+          <label class="label" for="regPasswordConfirm">Подтверждение пароля</label>
+          <input type="password" id="regPasswordConfirm" class="input" maxlength="200" placeholder="Повторите пароль" required />
+        </div>
+        <div id="registerError" class="auth-error hidden"></div>
+        <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-large">Зарегистрироваться</button>
+      </form>
+
+      <div class="auth-footer">
+        <a href="/" class="link">← Вернуться к игре без входа</a>
+      </div>
+    </section>
+
+    <div id="loading" class="loading hidden" aria-hidden="true">Обработка...</div>
+  </div>
+
+  <!-- Game Modal -->
+  <div id="gameModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:1000;justify-content:flex-end;padding-right:2rem;align-items:center;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="title">Тетрис</h2>
+        <button type="button" id="closeGameBtn" class="btn btn-icon" title="Закрыть">✕</button>
+      </div>
+      <div class="game-container">
+        <canvas id="tetrisCanvas" width="200" height="400"></canvas>
+        <div class="game-info">
+          <div class="score">Счёт: <span id="score">0</span></div>
+          <div class="score">Рекорд: <span id="highScore">0</span></div>
+          <p class="game-controls">← → A D : движение<br>↑ W : поворот<br>↓ S : ускорить</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="restartGameBtn" class="btn btn-primary">Заново</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/auth.js"></script>
+  <script src="/static/game.js"></script>
+</body>
+</html>

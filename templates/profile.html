@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StoryForge — Профиль</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <span class="logo">📖 StoryForge</span>
+      </div>
+      <div class="header-right">
+        <a href="/game" class="btn btn-secondary" style="text-decoration:none;font-size:0.85rem;">К игре</a>
+        <button type="button" id="gameBtn" class="btn btn-icon" title="Мини-игры">🎮</button>
+        <button type="button" id="themeBtn" class="btn btn-icon" title="Переключить тему">🌙</button>
+      </div>
+    </header>
+
+    <section class="profile-section" aria-label="Профиль пользователя">
+      <h2 class="title-large">Профиль</h2>
+      <div id="profileInfo" class="profile-info">
+        <div class="setup-row">
+          <span class="label">Имя:</span>
+          <span id="profileUsername" class="profile-value">—</span>
+        </div>
+        <div class="setup-row">
+          <span class="label">Роль:</span>
+          <span id="profileRole" class="profile-value">—</span>
+        </div>
+        <div class="setup-row">
+          <span class="label">Создан:</span>
+          <span id="profileCreated" class="profile-value">—</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-section" aria-label="Персонаж">
+      <h3 class="title">Персонаж</h3>
+      <div id="characterInfo" class="character-info">
+        <div class="character-stats">
+          <h4>Характеристики</h4>
+          <div id="statsList" class="stats-grid"></div>
+        </div>
+        <div class="character-inventory">
+          <h4>Инвентарь</h4>
+          <div id="inventoryList" class="inventory-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-section" aria-label="Игровые сессии">
+      <h3 class="title">Игровые сессии</h3>
+      <div id="sessionsList" class="sessions-list"></div>
+    </section>
+
+    <section class="profile-section" aria-label="Сохранения">
+      <h3 class="title">Сохранения</h3>
+      <div id="savesSection" class="saves-section">
+        <div id="savesSessionSelect" class="setup-row">
+          <label class="label" for="saveSessionSelect">Сессия</label>
+          <select id="saveSessionSelect" class="select"></select>
+        </div>
+        <div id="savesList" class="saves-list"></div>
+      </div>
+    </section>
+
+    <section id="adminSection" class="profile-section hidden" aria-label="Управление пользователями">
+      <h3 class="title">⚙️ Управление пользователями</h3>
+      <div id="adminUsersList" class="admin-users-list"></div>
+    </section>
+
+    <div class="auth-footer">
+      <button type="button" id="logoutBtn" class="btn btn-secondary">Выйти из аккаунта</button>
+    </div>
+  </div>
+
+  <script src="/static/profile.js"></script>
+  <script src="/static/game.js"></script>
+
+  <!-- Game Modal -->
+  <div id="gameModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:1000;justify-content:flex-end;padding-right:2rem;align-items:center;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="title">Тетрис</h2>
+        <button type="button" id="closeGameBtn" class="btn btn-icon" title="Закрыть">✕</button>
+      </div>
+      <div class="game-container">
+        <canvas id="tetrisCanvas" width="200" height="400"></canvas>
+        <div class="game-info">
+          <div class="score">Счёт: <span id="score">0</span></div>
+          <div class="score">Рекорд: <span id="highScore">0</span></div>
+          <p class="game-controls">← → A D : движение<br>↑ W : поворот<br>↓ S : ускорить</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="restartGameBtn" class="btn btn-primary">Заново</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StoryForge — RPG с ИИ-ведущим</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <span class="logo">📖 StoryForge</span>
+      </div>
+      <div class="header-right">
+        <a href="/profile" class="btn btn-secondary" style="text-decoration:none;font-size:0.85rem;">Профиль</a>
+        <button type="button" id="gameBtn" class="btn btn-icon" title="Мини-игры" onclick="var m=document.getElementById('gameModal');m.style.display='flex';if(window.startTetris){window.startTetris()}">🎮</button>
+        <button type="button" id="themeBtn" class="btn btn-icon" title="Переключить тему">🌙</button>
+      </div>
+    </header>
+
+    <section class="settings hidden" aria-label="Настройки игры">
+      <div class="settings-row">
+        <label class="label" for="genre">Жанр</label>
+        <select id="genre" name="genre" class="select">
+          <option value="fantasy">Фэнтези</option>
+          <option value="sci-fi">Научная фантастика</option>
+          <option value="horror">Хоррор</option>
+          <option value="detective">Детектив</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <label class="label" for="playerName">Имя персонажа</label>
+        <input
+          type="text"
+          id="playerName"
+          name="playerName"
+          class="input"
+          maxlength="200"
+          placeholder="Авантюрист"
+          autocomplete="off"
+        />
+      </div>
+    </section>
+
+    <main class="chat-wrap">
+      <div id="chat" class="chat" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <div id="loading" class="loading hidden" aria-hidden="true">ИИ думает...</div>
+
+      <div class="composer">
+        <div class="composer-type">
+          <label class="label" for="msgType">Тип</label>
+          <select id="msgType" name="msgType" class="select select-small">
+            <option value="say">Сказать</option>
+            <option value="do">Сделать</option>
+            <option value="story">История</option>
+          </select>
+        </div>
+        <textarea
+          id="input"
+          class="textarea"
+          rows="2"
+          placeholder="Опишите действие персонажа..."
+          maxlength="32000"
+        ></textarea>
+        <div class="composer-actions">
+          <button type="button" id="sendBtn" class="btn btn-primary">Отправить</button>
+          <button type="button" id="saveBtn" class="btn btn-secondary">💾 Сохранить</button>
+          <button type="button" id="newGameBtn" class="btn btn-secondary">Новая игра</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>Версия {{ version }}</span>
+      <span class="sep">·</span>
+      <a href="https://github.com/marketplace?type=models/" class="link" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </footer>
+  </div>
+
+  <div id="gameModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: flex-end; padding-right: 2rem; align-items: center;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="title">Тетрис</h2>
+        <button type="button" id="closeGameBtn" class="btn btn-icon" title="Закрыть" onclick="document.getElementById('gameModal').style.display='none';window.stopTetris()">✕</button>
+      </div>
+      <div class="game-container">
+        <canvas id="tetrisCanvas" width="200" height="400"></canvas>
+        <div class="game-info">
+          <div class="score">Счёт: <span id="score">0</span></div>
+          <div class="score">Рекорд: <span id="highScore">0</span></div>
+          <p class="game-controls">← → : движение<br>↑ : поворот<br>↓ : ускорить</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="restartGameBtn" class="btn btn-primary" onclick="window.startTetris()">Заново</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
