@@ -2,7 +2,7 @@
 
 Текстовая ролевая игра с ИИ-ведущим через **[OpenRouter](https://openrouter.ai/)** (модели вроде **Qwen** в формате OpenAI Chat Completions). Backend: FastAPI + SQLite; frontend: HTML/CSS/vanilla JS.
 
-## Возможности
+## Возможности // Change in feature
 
 - **Авторизация и аутентификация** — регистрация, вход/выход через JWT (http-only cookies)
 - **Хеширование паролей** — bcrypt с автоматическим salt
